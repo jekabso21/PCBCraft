@@ -4,6 +4,7 @@
 //!   --screenshot <file.png>   open an example design, draw ~120 frames, save a picture and exit
 //!   --self-test <file.json>   drive the editor with scripted input and report the results
 //!   --view sch|pcb|3d|mfg|home  (with --screenshot) which screen to capture
+//!   --camera iso|top|bottom|front  (with --view 3d) the 3D camera angle
 //!   --open <path>             import a KiCad project (.kicad_pro/.kicad_sch/.kicad_pcb or folder)
 //!                             or a .cadcraft.json file at start-up
 
@@ -129,6 +130,13 @@ async fn main() {
             app.sel = app.doc.comp_by_ref("U1").map(|c| vec![engine::model::Sel::Comp(c.id)]).unwrap_or_default();
         }
     }
+    // 3D camera for scripted pictures: --camera iso|top|bottom|front
+    match arg_value("--camera").as_deref() {
+        Some("top") => (app.d3.yaw, app.d3.pitch) = (0.0, 1.55),
+        Some("bottom") => (app.d3.yaw, app.d3.pitch) = (0.0, -1.55),
+        Some("front") => (app.d3.yaw, app.d3.pitch) = (0.0, 0.06),
+        _ => {}
+    }
     if view == "home" || view == "import" {
         app.screen = Screen::Home;
     }
@@ -153,6 +161,10 @@ async fn main() {
             app.fit_sch();
             app.fit_pcb();
             fitted = true;
+        }
+        // Scripted check of the 3D picture export (with --view 3d).
+        if frame == 100 && shot.is_some() && view == "3d" && std::env::var("CADCRAFT_EXPORT_DIR").is_ok() {
+            app.export_3d_png(1280, 720);
         }
         if let Some(p) = &shot {
             if frame >= 120 {

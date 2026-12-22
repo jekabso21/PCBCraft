@@ -1,6 +1,7 @@
 //! The EDA engine: data model, connectivity, checks and exports.
 //! It has no dependency on the user interface, so it can be tested and scripted on its own.
 
+pub mod body3d;
 pub mod checks;
 pub mod export;
 pub mod geom;
