@@ -3,7 +3,7 @@
 A modern desktop PCB design studio for beginners and professionals. Draw a schematic, lay out
 the board, check it, see it in 3D and export the factory files, all in one app.
 
-![Schematic editor](docs/screenshots/schematic.png)
+![3D view](docs/screenshots/3d.png)
 
 ## Features
 
@@ -26,9 +26,9 @@ the board, check it, see it in 3D and export the factory files, all in one app.
 
 ## Screenshots
 
-| Board layout | 3D view |
+| Schematic | Board layout |
 | --- | --- |
-| ![Board layout](docs/screenshots/board.png) | ![3D view](docs/screenshots/3d.png) |
+| ![Schematic](docs/screenshots/schematic.png) | ![Board layout](docs/screenshots/board.png) |
 
 ![Manufacturing checklist](docs/screenshots/manufacture.png)
 
