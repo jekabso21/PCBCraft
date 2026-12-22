@@ -12,8 +12,10 @@ the board, check it, see it in 3D and export the factory files, all in one app.
 - **Board layout**: placement and alignment, 45° routing, vias, copper pours, layers and stackup,
   net classes, length targets, an impedance calculator and a design rule check (DRC) that runs
   as you edit.
-- **3D view**: orbit the board, change the solder mask colour, use an exploded view, and export
-  STEP or OBJ.
+- **3D view**: a lit, realistic board: solder mask with copper showing through, gold pads,
+  silkscreen, drilled holes, the layer stack on the edge and a generated body for every part
+  (chips, electrolytics, diodes, ICs, inductors, connectors…). Change mask, silkscreen and
+  finish colours, use an exploded view, and save a PNG picture or export STEP or OBJ.
 - **Manufacturing**: a readiness checklist, fab profiles, Gerber/drill preview and export, BOM,
   pick-and-place and assembly drawings.
 - **Library**: searchable parts with symbol and footprint previews, part numbers, supplier info and
@@ -47,7 +49,7 @@ Projects are saved to `Documents\CADCraft Projects`.
 | Option | What it does |
 | --- | --- |
 | `--open <path>` | Open a KiCad project (file or folder) or a `.cadcraft.json` project at start-up |
-| `--screenshot <file.png> [--view sch\|pcb\|3d\|mfg\|home] [--theme light]` | Save a screenshot and exit |
+| `--screenshot <file.png> [--view sch\|pcb\|3d\|mfg\|home] [--camera top\|bottom\|front] [--theme light]` | Save a screenshot and exit |
 | `--self-test <file.json>` | Run the scripted self-test and write the results |
 
 ## Importing from KiCad
