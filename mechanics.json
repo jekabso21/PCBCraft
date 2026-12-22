@@ -1,36 +1,329 @@
 {
-  "version": 1,
-  "values": [
-    {"name": "schematic unit", "group": "units", "value": 10, "unit": "mil", "source": "original's schematic file-format notes in capture/"},
-    {"name": "rotation direction", "group": "units", "value": "counter-clockwise, quarter turns", "source": "original's file-format notes in capture/"},
-    {"name": "schematic grid", "group": "units", "value": 10, "unit": "schematic units", "estimated": true},
-    {"name": "board grid", "group": "units", "value": 0.5, "unit": "mm", "estimated": true},
-    {"name": "clearance", "group": "design rules", "value": 0.2, "unit": "mm", "estimated": true},
-    {"name": "track width", "group": "design rules", "value": 0.25, "unit": "mm", "estimated": true},
-    {"name": "minimum track", "group": "design rules", "value": 0.15, "unit": "mm", "estimated": true},
-    {"name": "via diameter", "group": "design rules", "value": 0.6, "unit": "mm", "estimated": true},
-    {"name": "via hole", "group": "design rules", "value": 0.3, "unit": "mm", "estimated": true},
-    {"name": "minimum drill", "group": "design rules", "value": 0.3, "unit": "mm", "estimated": true},
-    {"name": "minimum annular ring", "group": "design rules", "value": 0.13, "unit": "mm", "estimated": true},
-    {"name": "edge clearance", "group": "design rules", "value": 0.3, "unit": "mm", "estimated": true},
-    {"name": "hole to hole", "group": "design rules", "value": 0.25, "unit": "mm", "estimated": true},
-    {"name": "solder mask expansion", "group": "design rules", "value": 0.05, "unit": "mm", "estimated": true},
-    {"name": "power class track width", "group": "design rules", "value": 0.5, "unit": "mm", "estimated": true},
-    {"name": "power class clearance", "group": "design rules", "value": 0.25, "unit": "mm", "estimated": true},
-    {"name": "standard fab min track/space", "group": "fabrication", "value": 0.152, "unit": "mm", "estimated": true},
-    {"name": "advanced fab min track/space", "group": "fabrication", "value": 0.1, "unit": "mm", "estimated": true},
-    {"name": "hobby fab min track/space", "group": "fabrication", "value": 0.254, "unit": "mm", "estimated": true},
-    {"name": "undo history", "group": "editing", "value": 300, "unit": "steps", "estimated": true},
-    {"name": "autosave interval", "group": "editing", "value": 30, "unit": "s", "estimated": true},
-    {"name": "routing angle", "group": "editing", "value": 45, "unit": "degrees", "estimated": true},
-    {"name": "live checks", "group": "editing", "value": true, "estimated": true},
-    {"name": "save on close", "group": "editing", "value": true, "estimated": true},
-    {"name": "command search key", "group": "controls", "value": "Ctrl+K", "estimated": true},
-    {"name": "wire tool key", "group": "controls", "value": "W", "estimated": true},
-    {"name": "track tool key", "group": "controls", "value": "T", "estimated": true},
-    {"name": "via tool key", "group": "controls", "value": "V", "estimated": true},
-    {"name": "design rule check key", "group": "controls", "value": "Shift+D", "estimated": true},
-    {"name": "electrical check key", "group": "controls", "value": "Shift+E", "estimated": true},
-    {"name": "shortcuts rebindable", "group": "controls", "value": true, "estimated": true}
-  ]
+ "version": 1,
+ "values": [
+  {
+   "name": "schematic unit",
+   "group": "units",
+   "value": 10,
+   "unit": "mil",
+   "source": "original's schematic file-format notes in capture/"
+  },
+  {
+   "name": "rotation direction",
+   "group": "units",
+   "value": "counter-clockwise, quarter turns",
+   "source": "original's file-format notes in capture/"
+  },
+  {
+   "name": "schematic grid",
+   "group": "units",
+   "value": 10,
+   "unit": "schematic units",
+   "estimated": true
+  },
+  {
+   "name": "board grid",
+   "group": "units",
+   "value": 0.5,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "clearance",
+   "group": "design rules",
+   "value": 0.2,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "track width",
+   "group": "design rules",
+   "value": 0.25,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "minimum track",
+   "group": "design rules",
+   "value": 0.15,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "via diameter",
+   "group": "design rules",
+   "value": 0.6,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "via hole",
+   "group": "design rules",
+   "value": 0.3,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "minimum drill",
+   "group": "design rules",
+   "value": 0.3,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "minimum annular ring",
+   "group": "design rules",
+   "value": 0.13,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "edge clearance",
+   "group": "design rules",
+   "value": 0.3,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "hole to hole",
+   "group": "design rules",
+   "value": 0.25,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "solder mask expansion",
+   "group": "design rules",
+   "value": 0.05,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "power class track width",
+   "group": "design rules",
+   "value": 0.5,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "power class clearance",
+   "group": "design rules",
+   "value": 0.25,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "standard fab min track/space",
+   "group": "fabrication",
+   "value": 0.152,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "advanced fab min track/space",
+   "group": "fabrication",
+   "value": 0.1,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "hobby fab min track/space",
+   "group": "fabrication",
+   "value": 0.254,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "undo history",
+   "group": "editing",
+   "value": 300,
+   "unit": "steps",
+   "estimated": true
+  },
+  {
+   "name": "autosave interval",
+   "group": "editing",
+   "value": 30,
+   "unit": "s",
+   "estimated": true
+  },
+  {
+   "name": "routing angle",
+   "group": "editing",
+   "value": 45,
+   "unit": "degrees",
+   "estimated": true
+  },
+  {
+   "name": "live checks",
+   "group": "editing",
+   "value": true,
+   "estimated": true
+  },
+  {
+   "name": "save on close",
+   "group": "editing",
+   "value": true,
+   "estimated": true
+  },
+  {
+   "name": "command search key",
+   "group": "controls",
+   "value": "Ctrl+K",
+   "estimated": true
+  },
+  {
+   "name": "wire tool key",
+   "group": "controls",
+   "value": "W",
+   "estimated": true
+  },
+  {
+   "name": "track tool key",
+   "group": "controls",
+   "value": "T",
+   "estimated": true
+  },
+  {
+   "name": "via tool key",
+   "group": "controls",
+   "value": "V",
+   "estimated": true
+  },
+  {
+   "name": "design rule check key",
+   "group": "controls",
+   "value": "Shift+D",
+   "estimated": true
+  },
+  {
+   "name": "electrical check key",
+   "group": "controls",
+   "value": "Shift+E",
+   "estimated": true
+  },
+  {
+   "name": "shortcuts rebindable",
+   "group": "controls",
+   "value": true,
+   "estimated": true
+  },
+  {
+   "name": "3D board texture resolution",
+   "group": "3d view",
+   "value": 48,
+   "unit": "px/mm",
+   "estimated": true
+  },
+  {
+   "name": "3D field of view",
+   "group": "3d view",
+   "value": 30,
+   "unit": "degrees",
+   "source": "matched to the person's reference picture (KiCad render)"
+  },
+  {
+   "name": "3D default camera yaw",
+   "group": "3d view",
+   "value": 0.42,
+   "unit": "rad",
+   "source": "matched to the person's reference picture"
+  },
+  {
+   "name": "3D default camera pitch",
+   "group": "3d view",
+   "value": 0.62,
+   "unit": "rad",
+   "source": "matched to the person's reference picture"
+  },
+  {
+   "name": "3D solder mask expansion",
+   "group": "3d view",
+   "value": 0.05,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "3D silkscreen line width",
+   "group": "3d view",
+   "value": 0.15,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "3D part shadow length",
+   "group": "3d view",
+   "value": 0.35,
+   "unit": "x height",
+   "estimated": true
+  },
+  {
+   "name": "3D tone mapping",
+   "group": "3d view",
+   "value": "ACES, sRGB",
+   "estimated": true
+  },
+  {
+   "name": "3D pad finish default",
+   "group": "3d view",
+   "value": "ENIG gold",
+   "source": "person's reference picture"
+  },
+  {
+   "name": "chip resistor height",
+   "group": "3d bodies",
+   "value": 0.55,
+   "unit": "x width",
+   "estimated": true
+  },
+  {
+   "name": "chip capacitor height",
+   "group": "3d bodies",
+   "value": 1.0,
+   "unit": "x width",
+   "estimated": true
+  },
+  {
+   "name": "SMA diode body",
+   "group": "3d bodies",
+   "value": "4.3 x 2.6 x 2.1",
+   "unit": "mm",
+   "source": "JEDEC DO-214AC outline"
+  },
+  {
+   "name": "SOT-23 body",
+   "group": "3d bodies",
+   "value": "1.3 x 2.9 x 1.05",
+   "unit": "mm",
+   "source": "JEDEC TO-236 outline"
+  },
+  {
+   "name": "QFN height (V)",
+   "group": "3d bodies",
+   "value": 0.9,
+   "unit": "mm",
+   "source": "JEDEC MO-220 VQFN"
+  },
+  {
+   "name": "generic SMD body height",
+   "group": "3d bodies",
+   "value": 1.0,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "generic through-hole body height",
+   "group": "3d bodies",
+   "value": 5.0,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "radial electrolytic height (d <= 6.3 mm)",
+   "group": "3d bodies",
+   "value": 11.0,
+   "unit": "mm",
+   "estimated": true
+  }
+ ]
 }
