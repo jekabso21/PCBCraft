@@ -199,6 +199,19 @@ pub struct PcbPlace {
     pub rot: u8,
     pub bottom: bool,
     pub locked: bool,
+    /// Where the designator is printed on the silkscreen (None = centred on the part).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub label: Option<SilkLabel>,
+}
+
+/// A designator printed on the silkscreen, in the footprint's own frame.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct SilkLabel {
+    pub pos: Pt,
+    /// Text angle relative to the footprint, degrees counter-clockwise on screen.
+    pub angle: f32,
+    /// Character height in mm.
+    pub size: f32,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

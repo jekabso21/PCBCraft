@@ -620,9 +620,17 @@ struct KFp {
     dnp: bool,
     odd_rotation: bool,
     props: Vec<(String, String)>,
+    /// Designator on the silkscreen: board position, absolute angle (degrees), height (mm).
+    label: Option<(Pt, f32, f32)>,
 }
 
 impl KFp {
+    fn silk_label(&self) -> Option<SilkLabel> {
+        let (w, a, size) = self.label?;
+        let p = self.to_local(w);
+        Some(SilkLabel { pos: pt((p.x * 1000.0).round() / 1000.0, (p.y * 1000.0).round() / 1000.0), angle: a - self.rot as f32 * 90.0, size })
+    }
+
     fn to_local(&self, w: Pt) -> Pt {
         let m = (w - self.pos).rot((4 - self.rot) % 4);
         if self.bottom {
@@ -1477,6 +1485,16 @@ impl<'a> Importer<'a> {
         }
         let lib_name = f.at(1).unwrap_or("").rsplit(':').next().unwrap_or("").to_string();
         let props = f.all("property").filter_map(|p| Some((p.at(1)?.to_string(), p.at(2)?.to_string()))).filter(|(k, v)| !["Reference", "Value", "Footprint", "Datasheet", "Description"].contains(&k.as_str()) && !v.is_empty()).collect();
+        // The designator as printed: only when it is on a silkscreen layer and not hidden.
+        let label = f.prop_node("Reference").or_else(|| f.all("fp_text").find(|t| t.at(1) == Some("reference"))).and_then(|n| {
+            let l = layer_of(n);
+            if n.hidden() || !(l.contains("SilkS") || l.contains("Silkscreen")) {
+                return None;
+            }
+            let (x, y, a) = n.xya("at")?;
+            let size = n.get("effects").and_then(|e| e.get("font")).and_then(|f| f.get("size")).map(|s| s.num(1)).unwrap_or(1.0);
+            Some((to_world(x, y), a as f32, mm(size)))
+        });
         Some(KFp {
             lib_name,
             path: f.s("path").unwrap_or("").to_string(),
@@ -1493,6 +1511,7 @@ impl<'a> Importer<'a> {
             dnp: has("dnp"),
             odd_rotation,
             props,
+            label,
         })
     }
 
@@ -1654,7 +1673,7 @@ impl<'a> Importer<'a> {
             }
             if let Some(i) = fpi {
                 let f = &fps[i];
-                c.pcb = Some(PcbPlace { pos: f.pos, rot: f.rot, bottom: f.bottom, locked: f.locked });
+                c.pcb = Some(PcbPlace { pos: f.pos, rot: f.rot, bottom: f.bottom, locked: f.locked, label: f.silk_label() });
                 for p in &f.pads {
                     if !p.net.is_empty() && !p.num.is_empty() {
                         kicad_pin_net.push((p.net.clone(), id, p.num.clone()));
@@ -1779,7 +1798,7 @@ impl<'a> Importer<'a> {
                 let id = self.doc.new_id();
                 let pos = pt(x, y + h);
                 let mut c = Component::new(id, &pid, if f.reference.is_empty() { "X?".into() } else { f.reference.clone() }, f.value.clone(), sid, pos);
-                c.pcb = Some(PcbPlace { pos: f.pos, rot: f.rot, bottom: f.bottom, locked: f.locked });
+                c.pcb = Some(PcbPlace { pos: f.pos, rot: f.rot, bottom: f.bottom, locked: f.locked, label: f.silk_label() });
                 if f.exclude_bom {
                     c.fields.insert("DNP".into(), "yes".into());
                 }

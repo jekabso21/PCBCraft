@@ -143,7 +143,7 @@ pub fn update_board(doc: &mut Document, lib: &Library) -> (usize, usize) {
         let pos = pt(x + w / 2.0, y + h / 2.0).snap(0.5);
         x += w;
         row_h = row_h.max(h);
-        doc.comp_mut(id).unwrap().pcb = Some(PcbPlace { pos, rot: 0, bottom: false, locked: false });
+        doc.comp_mut(id).unwrap().pcb = Some(PcbPlace { pos, rot: 0, bottom: false, locked: false, label: None });
         placed += 1;
     }
     let mut removed = 0;
